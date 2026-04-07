@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Soru Oyunu</title>
+
+<style>
+body {
+    margin: 0;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    text-align: center;
+    background: #ecb3b3;
+}
+
+.container {
+    margin-top: 100px;
+}
+img {
+    width: 200px;
+    border-radius: 20px;
+}
+
+h1 {
+    color: #a03246;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background-color: #4CAF50;
+    color: white;
+    position: absolute;
+}
+
+#noBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+    <img src="penguie.jpg">
+    <h1 id="question">Do you love me?</h1>
+
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script>
+
+let questions = [
+    "Emin misin?",
+    "Gerçekten emin misin?",
+    "Son kararın mı?",
+    "Bir daha düşün ",
+    "Bak kaçıyorum",
+    "Peki",
+    "KESİN EMİN MİSİN?"
+];
+
+let index = 0;
+
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let questionText = document.getElementById("question");
+let mainBox = document.getElementById("mainBox");
+
+// EVET BUTONU KAÇMA
+yesBtn.addEventListener("mouseover", () => {
+    let maxX = window.innerWidth - yesBtn.offsetWidth - 20;
+    let maxY = window.innerHeight - yesBtn.offsetHeight - 20;
+
+    // rastgele ama orta mesafeli hareket
+    let dx = (Math.random() * 150) - 75; // -75 ila +75 px
+    let dy = (Math.random() * 150) - 75;
+
+    // mevcut pozisyon
+    let currentX = parseInt(yesBtn.style.left) || 100;
+    let currentY = parseInt(yesBtn.style.top) || 100;
+
+    // yeni pozisyon
+    let newX = currentX + dx;
+    let newY = currentY + dy;
+
+    // sınırlar
+    if(newX < 20) newX = 20;
+    if(newY < 20) newY = 20;
+    if(newX > maxX) newX = maxX;
+    if(newY > maxY) newY = maxY;
+
+    yesBtn.style.left = newX + "px";
+    yesBtn.style.top = newY + "px";
+});
+
+/* yesBtn.addEventListener("mouseover", () => {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    yesBtn.style.left = x + "px";
+    yesBtn.style.top = y + "px";
+}); */
+
+// HAYIR BUTONU
+noBtn.addEventListener("click", () => {
+    if (index < questions.length) {
+        questionText.innerText = questions[index];
+        index++;
+    } else {
+        mainBox.innerHTML = `
+    <h1>Kustim </h1>
+    <img src="67325aa2c0aba6609ecd5269438f0924.jpg" style="width:600px; border-radius:20px;">
+`;
+    }
+});
+
+// EVET BASILIRSA
+yesBtn.addEventListener("click", () => {
+    mainBox.innerHTML = `
+    <h1>Yaaa yeriimmmmmmmm</h1>
+    <img src="19924d587e60783cb90624e2af703041.jpg" style="width:600px; border-radius:20px;">
+`;
+});
+
+</script>
+
+</body>
+</html>
